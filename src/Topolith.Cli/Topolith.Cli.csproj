@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Topolith.Geometry\Topolith.Geometry.csproj" />
+    <ProjectReference Include="..\Topolith.Topology\Topolith.Topology.csproj" />
+    <ProjectReference Include="..\Topolith.Sketch\Topolith.Sketch.csproj" />
+    <ProjectReference Include="..\Topolith.Meshing\Topolith.Meshing.csproj" />
+    <ProjectReference Include="..\Topolith.Modeling\Topolith.Modeling.csproj" />
+    <ProjectReference Include="..\Topolith.Io.Stl\Topolith.Io.Stl.csproj" />
+    <ProjectReference Include="..\Topolith.Io.Dxf\Topolith.Io.Dxf.csproj" />
+    <ProjectReference Include="..\Topolith.Io.Step\Topolith.Io.Step.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The CLI is an executable whose entire surface is internal; exposing it to its own test
+         project is what lets those tests drive Main directly and assert on real stdout, instead of
+         spawning a process and parsing its output. -->
+    <InternalsVisibleTo Include="Topolith.Cli.Tests" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
