@@ -1,0 +1,74 @@
+<Window x:Class="Topolith.Studio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Topolith Studio" Height="720" Width="1180" Background="#FF1E1E1E">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left panel: primitive creation, boolean ops, export -->
+        <ScrollViewer Grid.Column="0" Background="#FF252526" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="12">
+                <TextBlock Text="Topolith Studio" Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,12" />
+
+                <TextBlock Text="New Primitive" Foreground="#FFAAAAAA" FontSize="12" Margin="0,8,0,4" />
+                <ComboBox x:Name="PrimitiveKindCombo" SelectedIndex="0" Margin="0,0,0,6">
+                    <ComboBoxItem Content="Box" />
+                    <ComboBoxItem Content="Cylinder" />
+                    <ComboBoxItem Content="Sphere" />
+                    <ComboBoxItem Content="Cone" />
+                </ComboBox>
+                <TextBlock Text="Param 1 (width / radius / base radius)" Foreground="#FF888888" FontSize="10" />
+                <TextBox x:Name="Param1Box" Text="2" Margin="0,0,0,4" />
+                <TextBlock Text="Param 2 (depth / height)" Foreground="#FF888888" FontSize="10" />
+                <TextBox x:Name="Param2Box" Text="2" Margin="0,0,0,4" />
+                <TextBlock Text="Param 3 (height / top radius, cone only)" Foreground="#FF888888" FontSize="10" />
+                <TextBox x:Name="Param3Box" Text="2" Margin="0,0,0,8" />
+                <Button x:Name="AddPrimitiveButton" Content="Add Solid" Click="AddPrimitiveButton_Click" Padding="6" Margin="0,0,0,4" />
+                <Button x:Name="ClearButton" Content="Clear Scene" Click="ClearButton_Click" Padding="6" Margin="0,0,0,16" />
+
+                <TextBlock Text="Boolean (last two solids)" Foreground="#FFAAAAAA" FontSize="12" Margin="0,8,0,4" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <Button Content="Union" Click="Union_Click" Padding="6" Margin="0,0,4,0" />
+                    <Button Content="Subtract" Click="Subtract_Click" Padding="6" Margin="0,0,4,0" />
+                    <Button Content="Intersect" Click="Intersect_Click" Padding="6" />
+                </StackPanel>
+
+                <TextBlock Text="Export Last Solid" Foreground="#FFAAAAAA" FontSize="12" Margin="0,8,0,4" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <Button Content="STL" Click="ExportStl_Click" Padding="6" Margin="0,0,4,0" />
+                    <Button Content="DXF" Click="ExportDxf_Click" Padding="6" Margin="0,0,4,0" />
+                    <Button Content="STEP" Click="ExportStep_Click" Padding="6" />
+                </StackPanel>
+
+                <TextBlock Text="Mass Properties" Foreground="#FFAAAAAA" FontSize="12" Margin="0,8,0,4" />
+                <TextBlock x:Name="MassPropertiesText" Foreground="#FFCCCCCC" FontSize="11" TextWrapping="Wrap" />
+
+                <TextBlock Text="Drag to orbit, scroll to zoom." Foreground="#FF666666" FontSize="10" Margin="0,20,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 3D viewport -->
+        <Border Grid.Column="1" Background="#FF2D2D30">
+            <Viewport3D x:Name="Viewport"
+                        MouseDown="Viewport_MouseDown" MouseMove="Viewport_MouseMove" MouseUp="Viewport_MouseUp"
+                        MouseWheel="Viewport_MouseWheel">
+                <Viewport3D.Camera>
+                    <PerspectiveCamera x:Name="Camera" Position="15,12,15" LookDirection="-15,-12,-15" UpDirection="0,1,0" FieldOfView="45" />
+                </Viewport3D.Camera>
+                <ModelVisual3D>
+                    <ModelVisual3D.Content>
+                        <Model3DGroup x:Name="LightGroup">
+                            <AmbientLight Color="#FF404040" />
+                            <DirectionalLight Color="#FFC0C0C0" Direction="-1,-1,-1" />
+                            <DirectionalLight Color="#FF404040" Direction="1,1,1" />
+                        </Model3DGroup>
+                    </ModelVisual3D.Content>
+                </ModelVisual3D>
+                <ModelVisual3D x:Name="SceneRoot" />
+            </Viewport3D>
+        </Border>
+    </Grid>
+</Window>
