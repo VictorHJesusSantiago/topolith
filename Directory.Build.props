@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Company>Topolith</Company>
+    <Product>Topolith</Product>
+    <LangVersion>latest</LangVersion>
+    <WarningsAsErrors>Nullable</WarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+</Project>
