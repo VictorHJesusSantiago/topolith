@@ -1,0 +1,26 @@
+﻿<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Topolith.Cli/Topolith.Cli.csproj" />
+    <Project Path="src/Topolith.Geometry/Topolith.Geometry.csproj" />
+    <Project Path="src/Topolith.Io.Dxf/Topolith.Io.Dxf.csproj" />
+    <Project Path="src/Topolith.Io.Step/Topolith.Io.Step.csproj" />
+    <Project Path="src/Topolith.Io.Stl/Topolith.Io.Stl.csproj" />
+    <Project Path="src/Topolith.Meshing/Topolith.Meshing.csproj" />
+    <Project Path="src/Topolith.Modeling/Topolith.Modeling.csproj" />
+    <Project Path="src/Topolith.Sketch/Topolith.Sketch.csproj" />
+    <Project Path="src/Topolith.Studio/Topolith.Studio.csproj" />
+    <Project Path="src/Topolith.Topology/Topolith.Topology.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Topolith.Cli.Tests/Topolith.Cli.Tests.csproj" />
+    <Project Path="tests/Topolith.Geometry.Tests/Topolith.Geometry.Tests.csproj" />
+    <Project Path="tests/Topolith.Io.Dxf.Tests/Topolith.Io.Dxf.Tests.csproj" />
+    <Project Path="tests/Topolith.Io.Step.Tests/Topolith.Io.Step.Tests.csproj" />
+    <Project Path="tests/Topolith.Io.Stl.Tests/Topolith.Io.Stl.Tests.csproj" />
+    <Project Path="tests/Topolith.Meshing.Tests/Topolith.Meshing.Tests.csproj" />
+    <Project Path="tests/Topolith.Modeling.Tests/Topolith.Modeling.Tests.csproj" />
+    <Project Path="tests/Topolith.Sketch.Tests/Topolith.Sketch.Tests.csproj" />
+    <Project Path="tests/Topolith.Studio.Tests/Topolith.Studio.Tests.csproj" />
+    <Project Path="tests/Topolith.Topology.Tests/Topolith.Topology.Tests.csproj" />
+  </Folder>
+</Solution>
